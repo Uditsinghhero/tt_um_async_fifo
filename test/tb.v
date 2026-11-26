@@ -22,13 +22,16 @@ module tb ();
   wire [7:0] uo_out;
   wire [7:0] uio_out;
   wire [7:0] uio_oe;
+
+  // Read-domain clock (uio_in[2]) exposed as a named signal so test.py can await its edges
+  wire rd_clk_mon = uio_in[2];
 `ifdef GL_TEST
   wire VPWR = 1'b1;
   wire VGND = 1'b0;
 `endif
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  // DUT: tt_um_async_fifo (top module from info.yaml)
+  tt_um_async_fifo user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
