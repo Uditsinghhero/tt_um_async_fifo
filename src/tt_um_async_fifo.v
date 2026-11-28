@@ -55,6 +55,6 @@ module tt_um_async_fifo (
     assign uio_oe = 8'b0001_1000;
 
     // Suppress unused warning (ena is always 1 in TT -- safe to ignore)
-    wire _unused = ena;
+    wire _unused = &{ena, uio_in[7:3], 1'b0};
 
 endmodule
